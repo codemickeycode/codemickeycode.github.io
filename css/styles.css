@@ -96,7 +96,10 @@ p { margin: 0 0 1.2rem; }
 .contact-band h2 { max-width: 35rem; }
 .contact-band .text-link { color: var(--paper); }
 .site-footer { padding: 2rem 0; color: var(--muted); font-size: .85rem; }
-.footer-inner { display: flex; justify-content: space-between; gap: 1rem; }
+.footer-inner { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.footer-social { display: flex; flex-wrap: wrap; gap: .25rem; }
+.footer-social a { display: inline-flex; align-items: center; justify-content: center; min-width: 2.75rem; min-height: 2.75rem; }
+.footer-social svg { display: block; flex-shrink: 0; }
 
 .page-hero { padding: 7rem 0 5rem; max-width: 50rem; }
 .page-hero h1 { font: 400 clamp(4rem, 10vw, 8rem)/.85 var(--serif); letter-spacing: -.05em; margin: 0 0 2rem; }
