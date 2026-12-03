@@ -209,6 +209,14 @@ html:has(> .homepage) { padding: 0; background: #f6f1e8; }
 .homepage .space-note-signoff { margin: 2rem 0 0; color: var(--terracotta); font: 500 clamp(1.8rem, 3vw, 2.2rem)/1.2 var(--hand); }
 .homepage .space-note-signoff em { font-style: normal; }
 
+.homepage .recently-written { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--line); text-align: left; }
+.homepage .recently-written h3 { margin-bottom: 1.5rem; color: var(--terracotta); font-size: clamp(2rem, 3.5vw, 2.75rem); }
+.homepage .recent-posts { display: grid; gap: 1.25rem; margin: 0 0 1.5rem; padding: 0; list-style: none; }
+.homepage .recent-posts time { display: block; margin-bottom: .25rem; color: var(--muted); font-size: .8rem; }
+.homepage .recent-posts a { font-size: 1.15rem; line-height: 1.6; overflow-wrap: anywhere; }
+.homepage .recently-written .text-link { font-weight: 600; }
+.homepage .recently-written .text-link::after { content: none; }
+
 .homepage .contact-band { padding: 3rem 0 4rem; background: transparent; color: var(--espresso); }
 .homepage .contact-band .shell {
   width: min(calc(100% - 5rem), 38rem);

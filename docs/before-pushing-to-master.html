@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Before pushing to master — Website checklist</title>
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body { max-width: 48rem; margin: 0 auto; padding: 2rem 1.5rem 3rem; background: #f6f1e8; color: #3b302b; font: 1rem/1.7 system-ui, sans-serif; }
+    h1, h2 { line-height: 1.25; }
+    h1 { font: 400 clamp(2rem, 7vw, 3rem)/1.15 Georgia, serif; }
+    h2 { margin-top: 2rem; font-size: 1.25rem; }
+    a { color: #416b71; text-underline-offset: .2em; }
+    a:focus-visible { outline: 2px solid #9d5843; outline-offset: 4px; }
+    code { font-size: .9em; overflow-wrap: anywhere; }
+    pre { padding: 1rem; background: #eee5d7; white-space: pre-wrap; overflow-wrap: anywhere; }
+    pre code { font-size: .9rem; }
+    footer { margin-top: 2.5rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Before pushing to master</h1>
+    <p><strong>Refresh “Recently written” before your next push.</strong> Publishing on Svbtle does not automatically update the homepage.</p>
+    <p>Run these commands from the website repository root. The refresh helper requires Python 3.9+ and has no extra dependencies.</p>
+
+    <h2>1. Refresh the blog list</h2>
+    <pre><code>python3 scripts/update_recent_posts.py</code></pre>
+    <p>This retrieves the Svbtle feed, selects the three latest published posts, and updates:</p>
+    <ul>
+      <li><code>data/recent-posts.json</code> — the saved post snapshot</li>
+      <li><code>index.html</code> — the static homepage list</li>
+    </ul>
+
+    <h2>2. Review the changes</h2>
+    <pre><code>git diff -- data/recent-posts.json index.html</code></pre>
+    <p>Check that there are three posts, ordered newest to oldest, with the correct publication dates, titles, and article links. If there are no newer posts, the files may have no changes.</p>
+
+    <h2>3. Preview the homepage</h2>
+    <p>Open <a href="../index.html"><code>index.html</code></a> in your browser, or use your usual local static server. Find “Recently written” inside “A little corner of the internet.” Check desktop and narrow/mobile widths, open the article links, and confirm “More from my blog →” links to the blog homepage.</p>
+
+    <h2>4. Run the checks</h2>
+    <pre><code>python3 -m unittest discover -s tests -v
+git diff --check</code></pre>
+    <p>Resolve any failures before publishing.</p>
+
+    <h2>5. Include the refreshed files in your usual push</h2>
+    <p>Review <code>git status</code>. If the refresh changed the snapshot or generated HTML, include <strong>both <code>data/recent-posts.json</code> and <code>index.html</code></strong> in your usual commit and push to <code>master</code>.</p>
+    <p>The checked-in HTML is what visitors see. There is no automatic daily refresh or deployment-time feed fetch.</p>
+
+    <h2>If the feed refresh fails</h2>
+    <p>The helper prints a warning, exits successfully, and leaves the saved snapshot and homepage unchanged. The previous posts remain visible. Retry the refresh later; a warning means the list was not refreshed, even though the command exited successfully.</p>
+    <p>For a manual offline update, edit the snapshot’s <code>title</code>, timezone-aware ISO 8601 <code>published</code> timestamp, and absolute HTTP/HTTPS <code>url</code> fields, then render it with:</p>
+    <pre><code>python3 scripts/update_recent_posts.py --offline</code></pre>
+    <p>Repeat the review, preview, and checks above. Keep the <code>recent-posts:start</code> and <code>recent-posts:end</code> comments in <code>index.html</code>; the helper uses them to locate the generated list.</p>
+  </main>
+  <footer>
+    <a href="before-pushing-to-master.md">Read the Markdown checklist</a> · <a href="../README.md">Back to README</a>
+  </footer>
+</body>
+</html>
